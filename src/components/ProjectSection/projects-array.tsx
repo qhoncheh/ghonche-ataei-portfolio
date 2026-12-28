@@ -4,10 +4,19 @@ export const projects = [
   title: "Dr. Tahmineh Website",
   description:
     "A modern and responsive healthcare website built with Next.js. The project focuses on clean UI design, reusable components, responsive layouts, and delivering a smooth user experience across different devices.",
-  image: "/projects/drtahmineh.png",
+  image: "/projects/drtahmineh.jpg",
   tags: ["Next.js", "TypeScript", "Tailwind CSS"],
   demoUrl: "https://drtahmineh.com",
 },
+    {
+  id: 8,
+  title: "IPASSA – International Animal Database",
+  description:
+    "Worked on SEO optimization for an international animal microchip registration platform. Focused on improving search engine visibility, optimizing website content and metadata, and enhancing the website's organic search performance.",
+  image: "/projects/ipassa.jpg",
+  tags: ["SEO", "Technical SEO", "On-Page SEO", "Web Optimization"],
+  demoUrl: "https://ipassa.org",
+},  
        {
         id:7,
            title: "tradingunique website ",
@@ -25,7 +34,8 @@ export const projects = [
          tags: ["React","Tailwind CSS", "TypeScript", "React Hook From","React query "],
          demoUrl: "https://tradingunique.com/",
         // githubUrl: "https://github.com/qhoncheh?tab=repositories"
-    },   
+    }, 
+
     {
         id:3,
         title: "  Taketime Website",
