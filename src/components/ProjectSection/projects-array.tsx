@@ -1,7 +1,15 @@
 export const projects = [
-
+    {
+  id: 1,
+  title: "Dr. Tahmineh Website",
+  description:
+    "A modern and responsive healthcare website built with Next.js. The project focuses on clean UI design, reusable components, responsive layouts, and delivering a smooth user experience across different devices.",
+  image: "/projects/drtahmineh.png",
+  tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+  demoUrl: "https://drtahmineh.com",
+},
        {
-        id:1,
+        id:7,
            title: "tradingunique website ",
            description: " internal pages using React.js to modernize an existing Laravel project. I integrated React via Vite’s plugin to replace Blade-rendered",
            image: "/projects/traid1.png",
@@ -28,7 +36,7 @@ export const projects = [
         // githubUrl: "https://github.com/qhoncheh?tab=repositories"
     },
     {
-        id: 4,
+        id: 7,
         title: "Pizza Landing Page",
         description: " A modern and fully responsive landing page built with React, designed to showcase a pizza delivery service. The project focuses on clean UI design, reusable components, and smooth user experience across all devices.",
         image: "/projects/pizza-app.jpg",
@@ -53,5 +61,6 @@ export const projects = [
         image: "/projects/apple.jpg",
         demoUrl: "https://apple-3-web-app.vercel.app/",
         githubUrl: "https://github.com/qhoncheh/Apple-3DwebApp"
-    }
+    },
+
 ]
