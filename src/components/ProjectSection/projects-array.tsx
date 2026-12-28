@@ -17,6 +17,16 @@ export const projects = [
   tags: ["SEO", "Technical SEO", "On-Page SEO", "Web Optimization"],
   demoUrl: "https://ipassa.org",
 },  
+    {
+  id: 9,
+  title: "Ataei - Architects Website",
+  description: 
+    "A modern and responsive architecture website built with Next.js. The project focuses on clean UI design, reusable components, responsive layouts, and delivering a smooth user experience across different devices.",
+
+  image: "/projects/ataei-architects.jpg",
+  tags: ["SEO", "Technical SEO", "On-Page SEO", "Web Optimization"],
+  demoUrl: "https://ataei-architects.com",
+},  
        {
         id:7,
            title: "tradingunique website ",
