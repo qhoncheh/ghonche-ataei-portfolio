@@ -1,35 +1,17 @@
 
-import { useState } from "react";
-import {
-  ArrowRight,
-  ExternalLink,
-  Github,
-  ChevronDown,
-} from "lucide-react";
-
+import { useNavigate } from "react-router-dom";
 import { projects } from "./projects-array";
 import { useLanguage } from "../language/LanguageContext";
 
 const ProjectSection = () => {
+  const navigate = useNavigate();
   const { t } = useLanguage();
-  const [expandedProjects, setExpandedProjects] = useState(new Set());
-
-  const toggleProject = (id) => {
-    setExpandedProjects((prev) => {
-      const next = new Set(prev);
-
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-
-      return next;
-    });
-  };
 
   return (
-    <section id="projects" className="py-24 px-4 bg-secondary/30 relative">
+    <section
+      id="projects"
+      className="py-24 px-4 bg-secondary/30 relative overflow-hidden"
+    >
       <div className="container mx-auto max-w-6xl">
 
         {/* Title */}
@@ -41,139 +23,60 @@ const ProjectSection = () => {
         </h2>
 
         {/* Subtitle */}
-        <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
+        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
           {t("projectsSubtitle")}
         </p>
 
-        {/* Project Gallery */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pt-6">
+        {/* 3D Project Gallery */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
 
-          {projects.map((project) => {
-            const isExpanded = expandedProjects.has(project.id);
+          {projects.map((project) => (
+            <button
+              key={project.id}
+              type="button"
+              onClick={() => navigate(`/projects/${project.id}`)}
+              aria-label={`View ${project.title} project details`}
+              className="group text-left w-full outline-none"
+            >
 
-            return (
-              <article
-                key={project.id}
-                className="group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
-              >
+              {/* 3D Card */}
+              <div className="project-card-3d">
 
-                {/* Project Image */}
-                <div className="h-56 overflow-hidden">
+                <div className="project-card-inner relative rounded-2xl overflow-hidden aspect-[4/3] shadow-xl">
+
+                  {/* Image */}
                   <img
                     src={project.image}
                     alt={project.title}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover"
                   />
-                </div>
 
-                {/* Details Toggle Button */}
-                <button
-                  type="button"
-                  onClick={() => toggleProject(project.id)}
-                  aria-expanded={isExpanded}
-                  aria-controls={`project-details-${project.id}`}
-                  className="w-full flex items-center justify-between px-5 py-4 text-sm font-semibold hover:bg-secondary/70 transition-colors"
-                >
-                  <span>
-                    {isExpanded ? "Hide Details" : "View Details"}
-                  </span>
+                  {/* Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
 
-                  <ChevronDown
-                    size={20}
-                    className={`transition-transform duration-300 ${
-                      isExpanded ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
+                  {/* Project Title */}
+                  <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-3 group-hover:translate-y-0 transition-transform duration-500">
 
-                {/* Expandable Details */}
-                <div
-                  id={`project-details-${project.id}`}
-                  aria-hidden={!isExpanded}
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                    isExpanded
-                      ? "grid-rows-[1fr] opacity-100"
-                      : "grid-rows-[0fr] opacity-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="px-5 pb-5">
+                    <h3 className="text-white text-xl font-bold">
+                      {t(project.title)}
+                    </h3>
 
-                      {/* Project Title */}
-                      <h3 className="text-lg font-semibold mb-3">
-                        {t(project.title)}
-                      </h3>
+                    <p className="text-white/80 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                      View Project
+                    </p>
 
-                      {/* Description */}
-                      <p className="text-sm text-muted-foreground leading-6 mb-4">
-                        {t(project.description)}
-                      </p>
-
-                      {/* Technologies */}
-                      <div className="flex flex-wrap gap-2 mb-5">
-                        {project.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-3 py-1 text-xs border rounded-full bg-secondary text-secondary-foreground"
-                          >
-                            {t(tag.toLowerCase())}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Project Links */}
-                      <div className="flex items-center gap-4">
-
-                        
-{/* Project Website */}
-{project.demoUrl && project.demoUrl !== "#" && (
-  <a
-    href={project.demoUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-flex items-center gap-2 text-sm text-primary hover:underline mb-4 break-all"
-  >
-    <ExternalLink size={15} />
-    {project.demoUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-  </a>
-)}
-
-
-                        {project.githubUrl && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="View GitHub repository"
-                            className="text-foreground/80 hover:text-primary transition-colors"
-                          >
-                            <Github size={20} />
-                          </a>
-                        )}
-
-                      </div>
-                    </div>
                   </div>
+
+                  {/* 3D Shine */}
+                  <div className="project-shine absolute inset-0 pointer-events-none" />
+
                 </div>
+              </div>
 
-              </article>
-            );
-          })}
+            </button>
+          ))}
 
-        </div>
-
-        {/* GitHub Button */}
-        <div className="text-center mt-12">
-          <a
-            href="https://github.com/qhoncheh"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cosmic-button w-fit flex items-center gap-2 mx-auto"
-          >
-            {t("checkMyGithub")}
-            <ArrowRight size={16} />
-          </a>
         </div>
 
       </div>
